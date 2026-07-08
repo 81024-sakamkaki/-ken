@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>３班特製！東海道クイズ</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #e0f7fa; padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; max-width: 600px; margin: 0 auto; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: left; }
+        h1 { color: #006064; text-align: center; }
+        .question-text { font-size: 18px; font-weight: bold; margin-bottom: 15px; }
+        button { display: block; width: 100%; margin: 10px 0; padding: 12px; font-size: 16px; cursor: pointer; border-radius: 5px; border: 1px solid #ccc; background: #f9f9f9; text-align: left; }
+        button:hover { background: #e0f2f1; }
+        .btn-center { text-align: center; }
+        .btn-center button { display: inline-block; width: auto; padding: 12px 30px; font-weight: bold; background: #00838f; color: white; text-align: center; }
+        .btn-center button:hover { background: #006064; }
+        .score-zone { text-align: center; font-size: 20px; font-weight: bold; }
+        ul { padding-left: 20px; line-height: 1.6; }
+        li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+
+    <h1>✨３班特製！東海道クイズ✨</h1>
+    <div class="card" id="quiz-container">
+        <p class="question-text" style="text-align: center;">⚠️ クイズを始めるまえのちゅういじこう ⚠️</p>
+        <hr>
+        <ul>
+            <li><strong>無断転載（むだんてんさい）の禁止：</strong> このクイズの文章やプログラムを、３班にないしょでほかのサイトやSNSに勝手にコピーして貼り付けたりしないでネ。</li>
+            <li><strong>みんなで仲良く遊ぼう：</strong> クイズの答えを大声でさけんだり、お友達にネタバレしたりしないで、みんなで楽しく挑戦してネ。</li>
+            <li><strong>まじめにお勉強しよう：</strong> 東海道五十三次の歴史を楽しく学ぶためのクイズだヨ。満点を目指してがんばってネ！</li>
+        </ul>
+        <hr>
+        <div class="btn-center">
+            <button onclick="startQuiz()">ちゅういじこうを読んでクイズをスタート！</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            { q: "1. 江戸時代の東海道を旅する人たちが、お腹が空いたときに宿場町で食べていた、現代でも大人気のみんなが大好きな和菓子（おやつ）は何カナ❓", a: ["あんこが入ったお団子（だんご）や、お餅（もち）", "ポテトチップス", "イチゴのショートケーキ"], correct: 0 },
+            { q: "2. 昔の東海道には大きな川がたくさんあったけど、江戸の町を敵から守るために、幕府があるものをわざと作らなかったんだヨ❗️それって何カナ❓", a: ["橋（はし）", "自動販売機", "道路"], correct: 0 },
+            { q: "3. 箱根の山を登るとき、雨が降っても道がドロドロになって滑らないように、江戸幕府が地面にいっぱい敷き詰めたものは何カナ❓", a: ["大きな石（石畳）", "フカフカのじゅうたん", "チョコレート"], correct: 0 },
+            { q: "4. 江戸時代の旅人たちが、靴（くつ）の代わりに足に履いていた、わら（お米のくき）を編んで作ったものは何カナ❓", a: ["わらじ", "長靴（ながぐつ）", "ローラースケート"], correct: 0 },
+            { q: "5. 旅の途中で、自分が今どのくらい歩いたか分かるように、約4キロメートル（一里）ごとに作られた、木が植えてある土の山を何ていうカナ❓", a: ["一里塚（いちりづか）", "富士山（ふじさん）", "すなば"], correct: 0 },
+            { q: "6. 箱根の山の上にある「箱根関所（はこねせきしょ）」は、現代でいうとどんな役割を持った場所だったカナ❓", a: ["パスポートや荷物をチェックする警察（セキュリティ）", "美味しいアイスクリーム屋さん", "みんなで遊ぶゲームセンター"], correct: 0 },
+            { q: "7. 小田原の名物として、江戸時代の旅人がお守り代わりに買った有名なお薬（ういろう）は、どんな味がしたのかな❓", a: ["ちょっとスーッとする、ハッカや仁丹（じんたん）のような独特な味", "いちごオレのような甘いイチゴ味", "激辛カレーのような辛い味"], correct: 0 },
+            { q: "8. 箱根の畑宿（はたじゅく）でお土産として大人気だった、色んな種類の木を集めてキレイな模様を作る伝統工芸品の名前は何カナ❓", a: ["寄木細工（よせぎざいく）", "粘土細工（ねんどざいく）", "折り紙（おりがみ）"], correct: 0 },
+            { q: "9. 江戸時代の東海道で、一般の普通の旅人たちがご飯を食べて泊まった、普通の宿屋さんのことを何て呼んでいたカナ❓", a: ["旅籠（はたご）", "テント", "タワーマンション"], correct: 0 },
+            { q: "10. 箱根の山を歩いてヘトヘトになった旅人が、エネルギーを補給するために、山の中のお茶屋さんでよく飲んでいた甘くて温かい飲み物は何カナ❓", a: ["甘酒（あまざけ）", "コーラ", "タピオカミルクティー"], correct: 0 },
+            { q: "11. 昔の旅人たちは、大きな荷物をどうやって運んでいたカナ❓", a: ["風呂敷（ふろしき）に包んで背負ったり、天秤棒（てんびんぼう）で担いだりした", "キャリーバッグをコロコロ転がした", "ドローンで飛ばして運んでもらった"], correct: 0 },
+            { q: "12. 三島宿（静岡県）に無事にたどり着いた旅人が、神様にお礼を言いにいった、とっても大きくて立派な神社の名前は何カナ❓", a: ["三嶋大社（みしまたいしゃ）", "富士宮焼きそば神社", "学校の二宮金次郎像"], correct: 0 },
+            { q: "13. 江戸時代の東海道には、泥棒（どろぼう）が入ってこないように、道の両側にずらりと植えられた木があるんだヨ🌲何並木（なみき）っていうカナ❓", a: ["松並木（まつなみき）", "バナナ並木", "クリスマスツリー並木"], correct: 0 },
+            { q: "14. 平塚宿のすぐ手前にある川は、お殿様の源頼朝の「ある動物」が暴れて川に入っちゃったことから名前がついたんだヨ❗️その動物は何カナ❓", a: ["馬（うま）", "キリン", "ティラノサウルス"], correct: 0 },
+            { q: "15. 昔、お金持ちの旅人や、歩くのが大変なお年寄りが乗って、2人の人足に前と後ろで担いもらって移動した乗り物は何ていうカナ❓", a: ["駕籠（かご）", "新幹線（しんかんせん）", "自転車（じてんしゃ）"], correct: 0 },
+            { q: "16. 箱根の山を登る東海道のルートは、歌の歌詞でも「箱根の山は天下の◯」って言われるくらい大変だったんだヨ❗️◯に入る言葉は何カナ❓", a: ["険（けん）", "犬（いぬ）", "王（おう）"], correct: 0 },
+            { q: "17. 江戸時代の旅人たちは、お家にいる家族やお友達に手紙を伝えるために、どんな方法を使っていたカナ❓", a: ["飛脚（ひきゃく）という、走るのがめちゃくちゃ速い人に届けてもらった", "LINE（ライン）でスタンプを送った", "伝書鳩（でんしょばと）を1万羽飛ばした"], correct: 0 },
+            { q: "18. 東海道を歩く旅人たちが、夜になって暗い道を歩くときに、手に持って足元を照らしていた江戸時代のライトは何ていう名前カナ❓", a: ["提灯（ちょうちん）", "懐中電灯（かいちゅう電とう）", "レーザーポインター"], correct: 0 },
+            { q: "19. 旅の途中で、川の深さが深くなって危険なとき、江戸幕府はどうやって旅人を渡らせていたカナ❓", a: ["川の水が減るまで、何日も宿場で待たせた（川止め）", "みんなで泳いで渡らせた", "ヘリコプターでジャンプさせた"], correct: 0 },
+            { q: "20. 東海道には、江戸（東京）から京都まで全部でいくつの宿場町（宿の数）があったか知ってるカナ❓", a: ["53（五十三次）", "100", "3"], correct: 0 }
+        ];
+
+        let currentIdx = 0;
+        let score = 0;
+
+        // ボタンを押したらクイズが始まる関数（かんすう）だヨ！
+        function startQuiz() {
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const container = document.getElementById("quiz-container");
+            
+            if (currentIdx >= quizData.length) {
+                container.innerHTML = `
+                    <div class="score-zone">
+                        <h2>🎉クイズ終了！🎉</h2>
+                        <p>３班のクイズの結果は...【${score} / 20問正解】だヨ！</p>
+                        <p>みんなで挑戦してくれてありがとうッッ💯👑</p>
+                    </div>`;
+                return;
+            }
+            const data = quizData[currentIdx];
+            
+            // 画面の中身をクイズ用に書き換えるヨ
+            container.innerHTML = `
+                <p class="question-text" id="question">${data.q}</p>
+                <div id="answers"></div>
+            `;
+            
+            const answersDiv = document.getElementById("answers");
+            data.a.forEach((text, index) => {
+                const btn = document.createElement("button");
+                btn.innerText = text;
+                btn.onclick = () => {
+                    if (index === data.correct) {
+                        alert("✨正解❗️ハッピー😃✨");
+                        score++;
+                    } else {
+                        alert("💦残念❗️次はがんばろうネ(^_−)−☆💦");
+                    }
+                    currentIdx++;
+                    showQuestion();
+                };
+                answersDiv.appendChild(btn);
+            });
+        }
+    </script>
+</body>
+</html>
